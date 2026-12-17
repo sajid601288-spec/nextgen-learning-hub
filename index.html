@@ -4,191 +4,376 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10264a">
+<meta name="theme-color" content="#10264b">
+<meta name="description" content="NextGen Learning Hub - মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ। Home Tuition and Online Tuition in Bangladesh.">
 <title>NextGen Learning Hub | মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ</title>
-<meta name="description" content="NextGen Learning Hub - Home Tuition, Online Tuition এবং শিক্ষার্থীদের জন্য মানসম্মত শিক্ষা সহায়তা।">
+
 <style>
-:root{
-  --navy:#10264a;
-  --blue:#1769aa;
-  --gold:#e6b84b;
-  --light:#f4f7fc;
-  --text:#26354b;
-  --white:#fff;
+:root {
+  --navy:#10264b;
+  --blue:#2458a6;
+  --gold:#d7a943;
+  --light:#f3f7fd;
+  --white:#ffffff;
+  --text:#24334a;
+  --muted:#68778c;
+  --border:#e6ebf2;
+  --shadow:0 12px 35px rgba(16,38,75,.09);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;
+  background:var(--white);
   color:var(--text);
-  line-height:1.7;
-  background:#fff;
+  line-height:1.75;
 }
 a{text-decoration:none;color:inherit}
-button,input,select,textarea{font:inherit}
-.container{width:min(1120px,92%);margin:auto}
-header{
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,91%);margin:auto}
+
+/* Announcement */
+.topbar{
   background:var(--navy);
-  color:white;
-  position:sticky;top:0;z-index:100;
-  box-shadow:0 3px 15px #0002;
+  color:#eaf0fb;
+  text-align:center;
+  padding:8px 12px;
+  font-size:13px;
+}
+
+/* Header */
+header{
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 18px rgba(16,38,75,.07);
 }
 .nav{
-  min-height:75px;
-  display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
-.brand{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:11px}
 .logo{
-  width:46px;height:46px;border-radius:50%;
+  width:48px;height:48px;
+  border-radius:15px;
   display:grid;place-items:center;
-  background:white;color:var(--navy);
-  border:3px solid var(--gold);
-  font-size:23px;font-weight:bold;
+  color:#fff;background:var(--navy);
+  border:2px solid var(--gold);
+  font-size:22px;font-weight:800;
 }
-.brand-name{font-size:17px;font-weight:bold;line-height:1.3}
-.brand-name small{display:block;color:var(--gold);font-size:10px}
-.nav-links{display:flex;align-items:center;gap:19px;font-size:13px}
-.nav-links a:hover{color:var(--gold)}
-.nav-actions{display:flex;align-items:center;gap:8px}
+.brand-name{font-weight:800;color:var(--navy);font-size:18px;line-height:1.3}
+.brand-name small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:600}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:14px;font-weight:600;color:#40516a}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn{
+  border:1px solid var(--border);
+  background:#fff;color:var(--navy);
+  padding:8px 12px;border-radius:9px;
+  font-size:13px;font-weight:700;
+}
+.menu-btn{
+  display:none;border:0;background:var(--light);
+  color:var(--navy);padding:9px 12px;border-radius:9px;
+  font-size:21px;
+}
+
+/* Buttons */
 .btn{
-  display:inline-block;border:0;cursor:pointer;
-  padding:11px 19px;border-radius:7px;
-  font-weight:bold;text-align:center;
-  transition:.2s;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;padding:12px 20px;border-radius:9px;
+  font-size:14px;font-weight:700;transition:.2s;
+  border:1px solid transparent;
 }
-.btn:hover{transform:translateY(-2px);opacity:.9}
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-blue{background:var(--blue);color:white}
-.btn-outline{border:1px solid white;color:white;background:transparent}
-.lang-btn{background:white;color:var(--navy);padding:8px 12px}
-.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--blue);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#172b48}
+.btn-gold:hover{background:#e5bd67;transform:translateY(-2px)}
+.btn-outline{border-color:#cbd6e5;color:var(--navy);background:#fff}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+
+/* Hero */
 .hero{
-  background:linear-gradient(120deg,#10264a,#1769aa);
-  color:white;padding:85px 0;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(215,169,67,.14),transparent 25%),
+    linear-gradient(120deg,#f5f8fd,#fff 58%,#edf3fc);
+  padding:78px 0 85px;
   overflow:hidden;
 }
-.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.25;margin:15px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{font-size:17px;color:#e2eaf7;max-width:620px}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-.hero-card{
-  background:white;color:var(--navy);
-  padding:30px;border-radius:18px;
-  box-shadow:0 15px 45px #0003;
-  text-align:center;
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  gap:55px;align-items:center;
 }
-.hero-card .book{font-size:75px}
-.hero-card h3{margin:10px 0}
-.hero-card p{color:#52627a;font-size:14px}
-.section{padding:75px 0}
-.section-light{background:var(--light)}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title h2{font-size:30px;color:var(--navy)}
-.section-title p{color:#64748b;margin-top:8px}
-.services{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--blue);background:#e9f0fb;
+  border-radius:30px;padding:7px 14px;
+  font-size:12px;font-weight:700;margin-bottom:20px;
+}
+.eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero h1{
+  font-size:clamp(34px,5vw,55px);
+  line-height:1.25;color:var(--navy);
+  font-weight:850;letter-spacing:-1.2px;
+  margin-bottom:19px;
+}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{font-size:16px;color:var(--muted);max-width:540px;margin-bottom:27px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:27px;display:flex;gap:18px;flex-wrap:wrap}
+.hero-note span{font-size:12px;color:#52647c;font-weight:600}
+.hero-note b{color:var(--gold);margin-right:5px}
+
+.hero-art{
+  min-height:390px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.art-circle{
+  width:320px;height:320px;border-radius:50%;
+  background:linear-gradient(145deg,#e8effb,#d8e4f6);
+  display:grid;place-items:center;
+  border:1px solid #d6e0f0;
+  position:relative;
+}
+.book-art{
+  width:210px;height:160px;
+  background:#fff;border-radius:12px 12px 30px 30px;
+  box-shadow:0 20px 35px rgba(16,38,75,.14);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.book-art:before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;
+  width:2px;background:#dce5f2;
+}
+.book-art span{font-size:68px;color:var(--navy)}
+.art-cap{
+  position:absolute;top:35px;right:25px;
+  font-size:64px;transform:rotate(-12deg);
+}
+.art-star{
+  position:absolute;top:85px;left:10px;
+  font-size:30px;color:var(--gold);
+}
+.art-card{
+  position:absolute;background:#fff;
+  border:1px solid var(--border);
+  border-radius:13px;padding:13px 16px;
+  box-shadow:var(--shadow);
+  font-size:12px;color:var(--muted);
+}
+.art-card strong{display:block;color:var(--navy);font-size:14px}
+.art-card.one{bottom:30px;left:0}
+.art-card.two{top:45px;right:0}
+
+/* Common sections */
+section{padding:76px 0}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 40px}
+.section-heading .tag{
+  color:var(--blue);font-size:12px;
+  font-weight:800;letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+.section-heading h2{
+  font-size:clamp(25px,3.5vw,36px);
+  line-height:1.35;color:var(--navy);margin:10px 0;
+}
+.section-heading p{color:var(--muted);font-size:14px}
+
+/* Services */
+.services{background:#fff}
+.service-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 .service-card{
-  padding:25px;background:white;border-radius:13px;
-  border:1px solid #e4eaf2;
-  box-shadow:0 5px 20px #10264a0b;
+  border:1px solid var(--border);border-radius:16px;
+  padding:27px;background:#fff;transition:.25s;
 }
-.service-icon{font-size:36px}
-.service-card h3{color:var(--navy);margin:10px 0}
-.service-card p{font-size:14px;color:#65748a}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.about-panel{
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cbd8ed}
+.service-icon{
+  width:55px;height:55px;border-radius:14px;
+  display:grid;place-items:center;
+  background:#edf3fc;color:var(--blue);font-size:25px;
+  margin-bottom:18px;
+}
+.service-card h3{color:var(--navy);font-size:18px;margin-bottom:9px}
+.service-card p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.service-card a{font-size:13px;color:var(--blue);font-weight:800}
+
+/* Highlight */
+.highlight{
+  background:var(--light);
+}
+.highlight-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:45px;align-items:center;
+}
+.highlight-panel{
   background:var(--navy);color:white;
-  padding:35px;border-radius:15px;
+  padding:36px;border-radius:20px;
+  position:relative;overflow:hidden;
 }
-.about-panel h3{color:var(--gold);margin-bottom:12px}
-.check-list{list-style:none;margin-top:18px}
-.check-list li{margin:9px 0}
-.check-list li:before{content:"✓";color:var(--gold);font-weight:bold;margin-right:10px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.highlight-panel:after{
+  content:"";position:absolute;width:220px;height:220px;
+  border:35px solid rgba(255,255,255,.06);
+  border-radius:50%;right:-80px;bottom:-100px;
+}
+.highlight-panel .mini{color:#f1cb76;font-size:12px;font-weight:800}
+.highlight-panel h2{font-size:29px;line-height:1.4;margin:12px 0}
+.highlight-panel p{color:#d5dfef;font-size:14px}
+.highlight-list{display:grid;gap:20px}
+.highlight-item{display:flex;gap:15px;align-items:flex-start}
+.check{
+  flex:none;width:31px;height:31px;border-radius:50%;
+  display:grid;place-items:center;background:#e4edf9;color:var(--blue);
+  font-weight:900;
+}
+.highlight-item h3{font-size:16px;color:var(--navy);margin-bottom:3px}
+.highlight-item p{font-size:13px;color:var(--muted)}
+
+/* Process */
+.process-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.process-card{
+  border:1px solid var(--border);border-radius:14px;
+  padding:25px;text-align:center;
+}
 .step{
-  background:white;padding:24px;border-radius:12px;
-  text-align:center;border:1px solid #e3e9f2
+  width:44px;height:44px;margin:0 auto 14px;
+  background:#edf3fc;color:var(--blue);
+  border-radius:50%;display:grid;place-items:center;
+  font-weight:900;font-size:17px;
 }
-.step-number{
-  background:var(--navy);color:var(--gold);
-  width:42px;height:42px;border-radius:50%;
-  display:grid;place-items:center;margin:0 auto 12px;
-  font-weight:bold;font-size:20px
+.process-card h3{color:var(--navy);font-size:16px;margin-bottom:7px}
+.process-card p{color:var(--muted);font-size:13px}
+
+/* CTA */
+.cta{padding:65px 0;background:#fff}
+.cta-inner{
+  background:linear-gradient(115deg,#10264b,#2458a6);
+  border-radius:20px;padding:45px 35px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:25px;color:#fff;
 }
-.forms-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.form-card{
-  background:white;padding:28px;border-radius:14px;
-  border:1px solid #e0e7f0;box-shadow:0 5px 22px #10264a0c;
-}
-.form-card h3{color:var(--navy);margin-bottom:5px}
-.form-card>p{font-size:13px;color:#64748b;margin-bottom:20px}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:14px;font-weight:bold;margin-bottom:5px}
-.form-group input,.form-group select,.form-group textarea{
-  width:100%;padding:11px 12px;
-  border:1px solid #cbd5e1;border-radius:7px;
-  outline:none;background:white;
-}
-.form-group input:focus,.form-group select:focus,
-.form-group textarea:focus{border-color:var(--blue)}
-.form-group textarea{min-height:90px;resize:vertical}
-.form-group small{color:#64748b;font-weight:normal}
-.form-card .btn{width:100%}
-.notice{
-  background:#fff7df;border-left:4px solid var(--gold);
-  padding:12px;margin:15px 0;font-size:13px;
-}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cta-inner h2{font-size:clamp(23px,3vw,32px);line-height:1.4;margin-bottom:8px}
+.cta-inner p{font-size:14px;color:#d8e3f4}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+
+/* Contact */
+.contact{background:var(--light)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-info h3{font-size:22px;color:var(--navy);margin-bottom:10px}
+.contact-info>p{font-size:14px;color:var(--muted);margin-bottom:22px}
 .contact-box{
-  background:var(--light);padding:25px;border-radius:12px
+  display:flex;align-items:center;gap:14px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:15px;margin-bottom:12px;
 }
-.contact-box h3{color:var(--navy);margin-bottom:12px}
-.contact-item{margin:12px 0;overflow-wrap:anywhere}
-.contact-item strong{color:var(--navy)}
-footer{background:#0b1c36;color:#dce5f1;padding:45px 0 18px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-footer h3,footer h4{color:var(--gold);margin-bottom:12px}
-footer a{display:block;margin:6px 0;font-size:14px}
-footer a:hover{color:var(--gold)}
+.contact-icon{
+  width:43px;height:43px;border-radius:11px;
+  background:#edf3fc;color:var(--blue);
+  display:grid;place-items:center;font-size:20px;
+}
+.contact-box small{display:block;color:var(--muted);font-size:11px}
+.contact-box strong{color:var(--navy);font-size:14px;overflow-wrap:anywhere}
+.contact-cta{
+  background:#fff;border:1px solid var(--border);
+  padding:27px;border-radius:16px;
+}
+.contact-cta h3{color:var(--navy);font-size:21px;margin-bottom:9px}
+.contact-cta p{font-size:13px;color:var(--muted);margin-bottom:18px}
+
+/* Footer */
+footer{background:#0c1d38;color:#d9e3f1;padding:45px 0 20px}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;
+  gap:35px;margin-bottom:30px;
+}
+.footer-brand{font-size:20px;font-weight:800;color:#fff;margin-bottom:10px}
+.footer-grid p{font-size:13px;color:#b4c3d8;max-width:360px}
+.footer-grid h4{color:#fff;margin-bottom:13px;font-size:15px}
+.footer-grid a{display:block;font-size:13px;color:#b4c3d8;margin:7px 0}
+.footer-grid a:hover{color:#f1cb76}
 .copyright{
-  text-align:center;border-top:1px solid #ffffff22;
-  padding-top:18px;margin-top:30px;font-size:13px
+  border-top:1px solid rgba(255,255,255,.13);
+  padding-top:17px;text-align:center;
+  font-size:11px;color:#9eafc7;
 }
-.toast{
-  display:none;position:fixed;bottom:20px;left:50%;
-  transform:translateX(-50%);z-index:300;
-  background:#10264a;color:white;padding:14px 20px;
-  border-radius:9px;width:min(90%,450px);text-align:center;
+
+/* Floating WhatsApp */
+.whatsapp{
+  position:fixed;right:18px;bottom:18px;z-index:90;
+  width:55px;height:55px;border-radius:50%;
+  display:grid;place-items:center;background:#159b61;
+  color:white;font-size:25px;
+  box-shadow:0 8px 25px rgba(21,155,97,.3);
 }
-@media(max-width:800px){
-  .menu-btn{display:block}
+
+/* Mobile */
+@media(max-width:850px){
   .nav-links{
-    display:none;position:absolute;top:75px;left:0;width:100%;
-    background:var(--navy);padding:20px;
-    flex-direction:column;align-items:flex-start
+    display:none;position:absolute;left:0;right:0;top:78px;
+    background:#fff;padding:18px 5%;
+    box-shadow:var(--shadow);
+    flex-direction:column;align-items:flex-start;gap:15px;
   }
   .nav-links.show{display:flex}
-  .nav{flex-wrap:wrap}
-  .hero-grid,.about-grid,.forms-grid,.contact-grid{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:20px}
   .hero{padding:55px 0}
-  .services,.steps{grid-template-columns:1fr 1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-art{min-height:330px}
+  .art-circle{width:270px;height:270px}
+  .book-art{width:180px;height:135px}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .highlight-grid{grid-template-columns:1fr}
+  .cta-inner{flex-direction:column;align-items:flex-start}
 }
-@media(max-width:520px){
-  .services,.steps{grid-template-columns:1fr}
-  .brand-name{font-size:14px}
+@media(max-width:560px){
+  .topbar{font-size:11px}
+  .nav{min-height:70px}
+  .logo{width:42px;height:42px}
+  .brand-name{font-size:15px}
+  .brand-name small{font-size:8px}
+  .nav-links{top:70px}
+  .nav-actions{gap:6px}
+  .lang-btn{padding:7px 9px;font-size:11px}
   .hero h1{font-size:34px}
-  .section{padding:55px 0}
-  .section-title h2{font-size:25px}
-  .form-card{padding:20px}
-  .footer-grid{grid-template-columns:1fr}
+  .hero p{font-size:14px}
+  .hero-art{min-height:290px}
+  .art-circle{width:235px;height:235px}
+  .book-art{width:155px;height:115px}
+  .book-art span{font-size:50px}
+  .art-cap{font-size:45px;right:10px}
+  .art-card{padding:9px 11px;font-size:10px}
+  .art-card strong{font-size:12px}
+  .service-grid,.process-grid{grid-template-columns:1fr}
+  section{padding:57px 0}
+  .highlight-panel{padding:27px}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:23px}
+  .cta-inner{padding:30px 22px}
+  .cta-actions{width:100%}
+  .cta-actions .btn{flex:1}
 }
 </style>
 </head>
+
 <body>
+
+<div class="topbar">
+  <span data-bn="শিক্ষার প্রতিটি ধাপে, আপনার পাশে।"
+        data-en="By your side at every step of learning.">
+    শিক্ষার প্রতিটি ধাপে, আপনার পাশে।
+  </span>
+</div>
 
 <header>
   <div class="container nav">
@@ -196,396 +381,372 @@ footer a:hover{color:var(--gold)}
       <div class="logo">N</div>
       <div class="brand-name">
         NextGen Learning Hub
-        <small>Learn • Practice • Excel</small>
+        <small>LEARN • PRACTICE • EXCEL</small>
       </div>
     </a>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+
     <nav class="nav-links" id="navLinks">
       <a href="#home" data-bn="হোম" data-en="Home">হোম</a>
-      <a href="#about" data-bn="আমাদের সম্পর্কে" data-en="About">আমাদের সম্পর্কে</a>
-      <a href="#services" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</a>
-      <a href="#admission" data-bn="আবেদন" data-en="Apply">আবেদন</a>
+      <a href="#services" data-bn="আমাদের সেবা" data-en="Services">আমাদের সেবা</a>
+      <a href="#about" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a>
+      <a href="#process" data-bn="কার্যপদ্ধতি" data-en="How It Works">কার্যপদ্ধতি</a>
       <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
     </nav>
+
     <div class="nav-actions">
-      <button class="btn lang-btn" onclick="toggleLanguage()" id="langBtn">English</button>
-      <a href="#admission" class="btn btn-gold" data-bn="আবেদন করুন" data-en="Apply Now">আবেদন করুন</a>
+      <button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">English</button>
+      <a href="https://wa.me/8801646601288" class="btn btn-primary" style="padding:9px 13px;font-size:12px">
+        <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span>
+      </a>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
     </div>
   </div>
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div>
-      <p data-bn="শিক্ষার প্রতিটি ধাপে, আপনার পাশে।"
-         data-en="By your side at every step of learning.">
-        শিক্ষার প্রতিটি ধাপে, আপনার পাশে।
-      </p>
-      <h1 data-bn="মানসম্মত শিক্ষা, <span>সুন্দর ভবিষ্যৎ।</span>"
-          data-en="Quality Education, <span>A Brighter Future.</span>">
-        মানসম্মত শিক্ষা, <span>সুন্দর ভবিষ্যৎ।</span>
+      <div class="eyebrow">
+        <span></span>
+        <span data-bn="আপনার শিক্ষার বিশ্বস্ত সহযোগী"
+              data-en="Your trusted learning partner">
+          আপনার শিক্ষার বিশ্বস্ত সহযোগী
+        </span>
+      </div>
+
+      <h1 data-bn="শিক্ষার প্রতিটি ধাপে, <em>আপনার পাশে।</em>"
+          data-en="By Your Side, <em>Every Step of Learning.</em>">
+        শিক্ষার প্রতিটি ধাপে, <em>আপনার পাশে।</em>
       </h1>
-      <p data-bn="আপনার সন্তানের জন্য উপযুক্ত শিক্ষক খুঁজে পেতে NextGen Learning Hub-এর সঙ্গে থাকুন। বাসায় ও অনলাইনে শিক্ষাসহায়তা।"
-         data-en="Find the right teacher for your child with NextGen Learning Hub. Learning support at home and online.">
-        আপনার সন্তানের জন্য উপযুক্ত শিক্ষক খুঁজে পেতে NextGen Learning Hub-এর সঙ্গে থাকুন। বাসায় ও অনলাইনে শিক্ষাসহায়তা।
+
+      <p data-bn="আপনার সন্তানের প্রয়োজন ও শেখার ধরন অনুযায়ী উপযুক্ত শিক্ষক খুঁজে পেতে NextGen Learning Hub-এর সঙ্গে থাকুন। বাসায় কিংবা অনলাইনে—শিক্ষার যাত্রা হোক আরও সহজ ও সুন্দর।"
+         data-en="Find a suitable tutor according to your child's learning needs and style with NextGen Learning Hub. At home or online, make the learning journey easier and better.">
+        আপনার সন্তানের প্রয়োজন ও শেখার ধরন অনুযায়ী উপযুক্ত শিক্ষক খুঁজে পেতে NextGen Learning Hub-এর সঙ্গে থাকুন। বাসায় কিংবা অনলাইনে—শিক্ষার যাত্রা হোক আরও সহজ ও সুন্দর।
       </p>
+
       <div class="hero-buttons">
-        <a href="#admission" class="btn btn-gold" data-bn="শিক্ষার্থী আবেদন" data-en="Student Application">শিক্ষার্থী আবেদন</a>
-        <a href="#services" class="btn btn-outline" data-bn="আমাদের সেবাসমূহ" data-en="Our Services">আমাদের সেবাসমূহ</a>
+        <a href="https://wa.me/8801646601288?text=Assalamu%20Alaikum%2C%20I%20need%20a%20tutor."
+           class="btn btn-primary">
+          <span data-bn="শিক্ষক খুঁজুন" data-en="Find a Tutor">শিক্ষক খুঁজুন</span> →
+        </a>
+        <a href="#services" class="btn btn-outline">
+          <span data-bn="আমাদের সেবাসমূহ" data-en="Explore Services">আমাদের সেবাসমূহ</span>
+        </a>
+      </div>
+
+      <div class="hero-note">
+        <span><b>✦</b> Home Tuition</span>
+        <span><b>✦</b> Online Tuition</span>
+        <span><b>✦</b> Academic Support</span>
       </div>
     </div>
-    <div class="hero-card">
-      <div class="book">📚</div>
-      <h3>NextGen Learning Hub</h3>
-      <p data-bn="Together Towards a Bright Future"
-         data-en="Together Towards a Bright Future">
-        Together Towards a Bright Future
-      </p>
-      <p style="margin-top:12px" data-bn="শিক্ষার্থী • শিক্ষক • অভিভাবক"
-         data-en="Students • Teachers • Guardians">
-        শিক্ষার্থী • শিক্ষক • অভিভাবক
-      </p>
+
+    <div class="hero-art">
+      <div class="art-circle">
+        <div class="art-cap">🎓</div>
+        <div class="art-star">✦</div>
+        <div class="book-art"><span>📖</span></div>
+      </div>
+      <div class="art-card one">
+        <strong>Home & Online</strong>
+        <span data-bn="শেখার সুবিধাজনক ব্যবস্থা"
+              data-en="Flexible learning options">শেখার সুবিধাজনক ব্যবস্থা</span>
+      </div>
+      <div class="art-card two">
+        <strong>NextGen ✦</strong>
+        <span data-bn="সুন্দর ভবিষ্যতের পথে"
+              data-en="Towards a brighter future">সুন্দর ভবিষ্যতের পথে</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="services">
+<!-- SERVICES -->
+<section class="services" id="services">
   <div class="container">
-    <div class="section-title">
-      <h2 data-bn="আমাদের সেবাসমূহ" data-en="Our Services">আমাদের সেবাসমূহ</h2>
-      <p data-bn="শিক্ষার প্রয়োজন অনুযায়ী উপযুক্ত সহায়তা"
-         data-en="Learning support according to your needs">
-        শিক্ষার প্রয়োজন অনুযায়ী উপযুক্ত সহায়তা
+    <div class="section-heading">
+      <div class="tag" data-bn="আমাদের সেবাসমূহ" data-en="OUR SERVICES">আমাদের সেবাসমূহ</div>
+      <h2 data-bn="শিক্ষার জন্য প্রয়োজনীয় সহযোগিতা এক জায়গায়"
+          data-en="Learning Support, All in One Place">
+        শিক্ষার জন্য প্রয়োজনীয় সহযোগিতা এক জায়গায়
+      </h2>
+      <p data-bn="শিক্ষার্থীর প্রয়োজন অনুযায়ী আমাদের বিভিন্ন শিক্ষা-সহায়ক সেবা থেকে বেছে নিন।"
+         data-en="Choose from our educational support services according to the student's needs.">
+        শিক্ষার্থীর প্রয়োজন অনুযায়ী আমাদের বিভিন্ন শিক্ষা-সহায়ক সেবা থেকে বেছে নিন।
       </p>
     </div>
-    <div class="services">
+
+    <div class="service-grid">
       <article class="service-card">
         <div class="service-icon">🏠</div>
         <h3 data-bn="হোম টিউশন" data-en="Home Tuition">হোম টিউশন</h3>
-        <p data-bn="শিক্ষার্থীর বাসায় গিয়ে উপযুক্ত শিক্ষকের মাধ্যমে পাঠদানের ব্যবস্থা।"
-           data-en="Personalized teaching by suitable tutors at the student's home.">
-          শিক্ষার্থীর বাসায় গিয়ে উপযুক্ত শিক্ষকের মাধ্যমে পাঠদানের ব্যবস্থা।
+        <p data-bn="শিক্ষার্থীর বাসায় গিয়ে পাঠদানের জন্য উপযুক্ত গৃহশিক্ষক খুঁজে পেতে সহযোগিতা।"
+           data-en="Get assistance in finding a suitable private tutor for lessons at the student's home.">
+          শিক্ষার্থীর বাসায় গিয়ে পাঠদানের জন্য উপযুক্ত গৃহশিক্ষক খুঁজে পেতে সহযোগিতা।
         </p>
+        <a href="https://wa.me/8801646601288?text=আমি%20হোম%20টিউশনের%20জন্য%20শিক্ষক%20চাই।"
+           data-bn="শিক্ষক সম্পর্কে জানতে →" data-en="Find a tutor →">শিক্ষক সম্পর্কে জানতে →</a>
       </article>
+
       <article class="service-card">
         <div class="service-icon">💻</div>
         <h3 data-bn="অনলাইন টিউশন" data-en="Online Tuition">অনলাইন টিউশন</h3>
-        <p data-bn="ঘরে বসে অনলাইনে পাঠ গ্রহণের সুবিধা।"
-           data-en="Convenient learning from home through online classes.">
-          ঘরে বসে অনলাইনে পাঠ গ্রহণের সুবিধা।
+        <p data-bn="ঘরে বসে অনলাইনে পড়াশোনার জন্য শিক্ষক ও শেখার সুযোগ খুঁজে নিন।"
+           data-en="Find teachers and learning opportunities for studying online from home.">
+          ঘরে বসে অনলাইনে পড়াশোনার জন্য শিক্ষক ও শেখার সুযোগ খুঁজে নিন।
         </p>
+        <a href="https://wa.me/8801646601288?text=আমি%20অনলাইন%20টিউশনের%20জন্য%20শিক্ষক%20চাই।"
+           data-bn="অনলাইন টিউশন জানতে →" data-en="Explore online tuition →">অনলাইন টিউশন জানতে →</a>
       </article>
+
       <article class="service-card">
-        <div class="service-icon">📖</div>
-        <h3 data-bn="একাডেমিক শিক্ষা" data-en="Academic Support">একাডেমিক শিক্ষা</h3>
-        <p data-bn="স্কুল ও কলেজের বিভিন্ন বিষয়ের পড়াশোনায় সহায়তা।"
-           data-en="Academic support for school and college subjects.">
-          স্কুল ও কলেজের বিভিন্ন বিষয়ের পড়াশোনায় সহায়তা।
+        <div class="service-icon">📚</div>
+        <h3 data-bn="স্কুল ও কলেজ শিক্ষা" data-en="School & College Support">স্কুল ও কলেজ শিক্ষা</h3>
+        <p data-bn="স্কুল ও কলেজের বিভিন্ন শ্রেণি ও বিষয়ের পড়াশোনায় সহায়তা।"
+           data-en="Academic support across different school and college grades and subjects.">
+          স্কুল ও কলেজের বিভিন্ন শ্রেণি ও বিষয়ের পড়াশোনায় সহায়তা।
         </p>
+        <a href="https://wa.me/8801646601288" data-bn="বিস্তারিত জানতে →" data-en="Learn more →">বিস্তারিত জানতে →</a>
       </article>
+
       <article class="service-card">
         <div class="service-icon">🌐</div>
-        <h3 data-bn="বাংলা ও ইংরেজি ভার্সন"
-            data-en="Bangla & English Version">বাংলা ও ইংরেজি ভার্সন</h3>
-        <p data-bn="বাংলা ও ইংরেজি ভার্সনের শিক্ষার্থীদের জন্য পড়াশোনার সহায়তা।"
-           data-en="Study support for Bangla and English version students.">
-          বাংলা ও ইংরেজি ভার্সনের শিক্ষার্থীদের জন্য পড়াশোনার সহায়তা।
+        <h3 data-bn="বাংলা ও ইংরেজি ভার্সন" data-en="Bangla & English Version">বাংলা ও ইংরেজি ভার্সন</h3>
+        <p data-bn="বাংলা ও ইংরেজি ভার্সনের শিক্ষার্থীদের জন্য পাঠদানের সহযোগিতা।"
+           data-en="Study support for both Bangla and English version students.">
+          বাংলা ও ইংরেজি ভার্সনের শিক্ষার্থীদের জন্য পাঠদানের সহযোগিতা।
         </p>
+        <a href="https://wa.me/8801646601288" data-bn="যোগাযোগ করুন →" data-en="Contact us →">যোগাযোগ করুন →</a>
       </article>
+
       <article class="service-card">
-        <div class="service-icon">🕌</div>
-        <h3 data-bn="কুরআন ও ইসলামিক শিক্ষা"
-            data-en="Quran & Islamic Education">কুরআন ও ইসলামিক শিক্ষা</h3>
-        <p data-bn="কুরআন শিক্ষা ও ইসলামিক শিক্ষার জন্য শিক্ষক খুঁজে দেওয়ার ব্যবস্থা।"
-           data-en="Teacher matching for Quran and Islamic education.">
-          কুরআন শিক্ষা ও ইসলামিক শিক্ষার জন্য শিক্ষক খুঁজে দেওয়ার ব্যবস্থা।
+        <div class="service-icon">📖</div>
+        <h3 data-bn="কুরআন ও ইসলামিক শিক্ষা" data-en="Quran & Islamic Education">কুরআন ও ইসলামিক শিক্ষা</h3>
+        <p data-bn="কুরআন শিক্ষা ও ইসলামিক শিক্ষার জন্য প্রয়োজনীয় শিক্ষাসহায়তা।"
+           data-en="Educational support for Quran learning and Islamic education.">
+          কুরআন শিক্ষা ও ইসলামিক শিক্ষার জন্য প্রয়োজনীয় শিক্ষাসহায়তা।
         </p>
+        <a href="https://wa.me/8801646601288" data-bn="বিস্তারিত জানতে →" data-en="Learn more →">বিস্তারিত জানতে →</a>
       </article>
+
       <article class="service-card">
         <div class="service-icon">🎯</div>
-        <h3 data-bn="উপযুক্ত শিক্ষক নির্বাচন"
-            data-en="Suitable Tutor Matching">উপযুক্ত শিক্ষক নির্বাচন</h3>
-        <p data-bn="শিক্ষার্থীর প্রয়োজন অনুযায়ী উপযুক্ত শিক্ষক খুঁজে দেওয়ার চেষ্টা।"
-           data-en="We aim to match students with tutors according to their needs.">
-          শিক্ষার্থীর প্রয়োজন অনুযায়ী উপযুক্ত শিক্ষক খুঁজে দেওয়ার চেষ্টা।
+        <h3 data-bn="বিষয়ভিত্তিক পড়াশোনা" data-en="Subject-based Learning">বিষয়ভিত্তিক পড়াশোনা</h3>
+        <p data-bn="শিক্ষার্থীর প্রয়োজন অনুযায়ী নির্দিষ্ট বিষয়ে শিক্ষক খুঁজে পেতে সহযোগিতা।"
+           data-en="Assistance in finding tutors for specific subjects based on student needs.">
+          শিক্ষার্থীর প্রয়োজন অনুযায়ী নির্দিষ্ট বিষয়ে শিক্ষক খুঁজে পেতে সহযোগিতা।
         </p>
+        <a href="https://wa.me/8801646601288" data-bn="শিক্ষক খুঁজুন →" data-en="Find a tutor →">শিক্ষক খুঁজুন →</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section-light" id="about">
-  <div class="container about-grid">
-    <div>
-      <div class="section-title" style="text-align:left;margin-bottom:15px">
-        <h2 data-bn="NextGen Learning Hub সম্পর্কে"
-            data-en="About NextGen Learning Hub">NextGen Learning Hub সম্পর্কে</h2>
-      </div>
-      <p data-bn="NextGen Learning Hub একটি শিক্ষাসেবা প্ল্যাটফর্ম। শিক্ষার্থী ও অভিভাবকদের প্রয়োজন অনুযায়ী উপযুক্ত শিক্ষকের সঙ্গে সংযোগ স্থাপনে আমরা কাজ করছি।"
-         data-en="NextGen Learning Hub is an educational service platform. We work to connect students and guardians with suitable tutors according to their needs.">
-        NextGen Learning Hub একটি শিক্ষাসেবা প্ল্যাটফর্ম। শিক্ষার্থী ও অভিভাবকদের প্রয়োজন অনুযায়ী উপযুক্ত শিক্ষকের সঙ্গে সংযোগ স্থাপনে আমরা কাজ করছি।
-      </p>
-      <br>
-      <p data-bn="আমাদের লক্ষ্য হলো শিক্ষার প্রতিটি ধাপে মানসম্মত সহায়তা পৌঁছে দেওয়া।"
-         data-en="Our goal is to provide quality learning support at every step.">
-        আমাদের লক্ষ্য হলো শিক্ষার প্রতিটি ধাপে মানসম্মত সহায়তা পৌঁছে দেওয়া।
-      </p>
-    </div>
-    <div class="about-panel">
-      <h3 data-bn="আমাদের অঙ্গীকার" data-en="Our Commitment">আমাদের অঙ্গীকার</h3>
-      <p data-bn="শিক্ষার্থী ও অভিভাবকদের প্রয়োজনকে গুরুত্ব দিয়ে দায়িত্বশীল শিক্ষাসেবা প্রদান।"
-         data-en="Providing responsible educational support while prioritizing students' and guardians' needs.">
-        শিক্ষার্থী ও অভিভাবকদের প্রয়োজনকে গুরুত্ব দিয়ে দায়িত্বশীল শিক্ষাসেবা প্রদান।
-      </p>
-      <ul class="check-list">
-        <li data-bn="প্রয়োজন অনুযায়ী শিক্ষক খোঁজা"
-            data-en="Tutor matching based on needs">প্রয়োজন অনুযায়ী শিক্ষক খোঁজা</li>
-        <li data-bn="হোম ও অনলাইন শিক্ষাসেবা"
-            data-en="Home and online learning">হোম ও অনলাইন শিক্ষাসেবা</li>
-        <li data-bn="শিক্ষার্থী ও অভিভাবককে সহযোগিতা"
-            data-en="Support for students and guardians">শিক্ষার্থী ও অভিভাবককে সহযোগিতা</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-title">
-      <h2 data-bn="যেভাবে কাজ করে" data-en="How It Works">যেভাবে কাজ করে</h2>
-      <p data-bn="সহজ কয়েকটি ধাপে শিক্ষাসেবা গ্রহণ করুন"
-         data-en="Get started in a few simple steps">
-        সহজ কয়েকটি ধাপে শিক্ষাসেবা গ্রহণ করুন
-      </p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">১</div>
-        <h3 data-bn="আবেদন করুন" data-en="Apply">আবেদন করুন</h3>
-        <p data-bn="আপনার প্রয়োজনীয় তথ্য জমা দিন।"
-           data-en="Submit your requirements.">আপনার প্রয়োজনীয় তথ্য জমা দিন।</p>
-      </div>
-      <div class="step">
-        <div class="step-number">২</div>
-        <h3 data-bn="তথ্য যাচাই" data-en="Verification">তথ্য যাচাই</h3>
-        <p data-bn="আমাদের টিম আপনার আবেদন পর্যালোচনা করবে।"
-           data-en="Our team will review your application.">
-          আমাদের টিম আপনার আবেদন পর্যালোচনা করবে।
-        </p>
-      </div>
-      <div class="step">
-        <div class="step-number">৩</div>
-        <h3 data-bn="শিক্ষক নির্বাচন" data-en="Tutor Matching">শিক্ষক নির্বাচন</h3>
-        <p data-bn="উপযুক্ত শিক্ষক পাওয়া গেলে আপনার সঙ্গে যোগাযোগ করা হবে।"
-           data-en="We will contact you when a suitable tutor is found.">
-          উপযুক্ত শিক্ষক পাওয়া গেলে আপনার সঙ্গে যোগাযোগ করা হবে।
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-light" id="admission">
-  <div class="container">
-    <div class="section-title">
-      <h2 data-bn="আবেদন ও নিবন্ধন" data-en="Application & Registration">
-        আবেদন ও নিবন্ধন
+<!-- ABOUT -->
+<section class="highlight" id="about">
+  <div class="container highlight-grid">
+    <div class="highlight-panel">
+      <div class="mini">NEXTGEN LEARNING HUB</div>
+      <h2 data-bn="মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ।"
+          data-en="Quality Education, A Brighter Future.">
+        মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ।
       </h2>
-      <p data-bn="আপনার প্রয়োজন অনুযায়ী সঠিক ফর্মটি পূরণ করুন।"
-         data-en="Choose and complete the form that applies to you.">
-        আপনার প্রয়োজন অনুযায়ী সঠিক ফর্মটি পূরণ করুন।
+      <p data-bn="আমাদের লক্ষ্য হলো শিক্ষার্থী ও অভিভাবকদের প্রয়োজন অনুযায়ী শিক্ষা-সহায়তা পৌঁছে দিতে কাজ করা।"
+         data-en="Our goal is to help students and guardians access educational support according to their needs.">
+        আমাদের লক্ষ্য হলো শিক্ষার্থী ও অভিভাবকদের প্রয়োজন অনুযায়ী শিক্ষা-সহায়তা পৌঁছে দিতে কাজ করা।
       </p>
     </div>
-    <div class="forms-grid">
 
-      <form class="form-card" onsubmit="demoSubmit(event)">
-        <h3 data-bn="শিক্ষার্থী / অভিভাবক আবেদন"
-            data-en="Student / Guardian Application">
-          শিক্ষার্থী / অভিভাবক আবেদন
-        </h3>
-        <p data-bn="শিক্ষক খোঁজার জন্য প্রয়োজনীয় তথ্য দিন।"
-           data-en="Provide details to request a tutor.">
-          শিক্ষক খোঁজার জন্য প্রয়োজনীয় তথ্য দিন।
-        </p>
-        <div class="form-group">
-          <label data-bn="অভিভাবকের নাম *" data-en="Guardian Name *">অভিভাবকের নাম *</label>
-          <input required name="guardian" placeholder="অভিভাবকের পূর্ণ নাম">
+    <div class="highlight-list">
+      <div class="highlight-item">
+        <div class="check">✓</div>
+        <div>
+          <h3 data-bn="প্রয়োজন অনুযায়ী শিক্ষক নির্বাচন"
+              data-en="Tutor Matching Based on Needs">প্রয়োজন অনুযায়ী শিক্ষক নির্বাচন</h3>
+          <p data-bn="শ্রেণি, বিষয়, শিক্ষার মাধ্যম ও অন্যান্য প্রয়োজন বিবেচনায় শিক্ষক খুঁজতে সহযোগিতা।"
+             data-en="Assistance in finding tutors based on grade, subject, medium and other requirements.">
+            শ্রেণি, বিষয়, শিক্ষার মাধ্যম ও অন্যান্য প্রয়োজন বিবেচনায় শিক্ষক খুঁজতে সহযোগিতা।
+          </p>
         </div>
-        <div class="form-group">
-          <label data-bn="মোবাইল নম্বর *" data-en="Phone Number *">মোবাইল নম্বর *</label>
-          <input required name="phone" type="tel" placeholder="01XXXXXXXXX">
-        </div>
-        <div class="form-group">
-          <label data-bn="শিক্ষার্থীর নাম *" data-en="Student Name *">শিক্ষার্থীর নাম *</label>
-          <input required name="student" placeholder="শিক্ষার্থীর নাম">
-        </div>
-        <div class="form-group">
-          <label data-bn="শ্রেণি / লেভেল *" data-en="Class / Level *">শ্রেণি / লেভেল *</label>
-          <input required name="class" placeholder="যেমন: Class 8 / O Level">
-        </div>
-        <div class="form-group">
-          <label data-bn="শিক্ষাপ্রতিষ্ঠান" data-en="Institution">শিক্ষাপ্রতিষ্ঠান</label>
-          <input name="institution" placeholder="প্রতিষ্ঠানের নাম">
-        </div>
-        <div class="form-group">
-          <label data-bn="যেসব বিষয়ে শিক্ষক প্রয়োজন *"
-                 data-en="Required Subjects *">যেসব বিষয়ে শিক্ষক প্রয়োজন *</label>
-          <textarea required name="subjects" placeholder="যেমন: Mathematics, English, Physics"></textarea>
-          <small data-bn="একাধিক বিষয় লিখতে পারবেন।"
-                 data-en="You can enter multiple subjects.">একাধিক বিষয় লিখতে পারবেন।</small>
-        </div>
-        <div class="form-group">
-          <label data-bn="শিক্ষার মাধ্যম *" data-en="Tuition Mode *">শিক্ষার মাধ্যম *</label>
-          <select required name="mode">
-            <option value="">নির্বাচন করুন</option>
-            <option>Home Tuition</option>
-            <option>Online Tuition</option>
-            <option>Both</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label data-bn="এলাকা / ঠিকানা *" data-en="Area / Address *">এলাকা / ঠিকানা *</label>
-          <input required name="area" placeholder="আপনার এলাকা">
-        </div>
-        <div class="form-group">
-          <label data-bn="অতিরিক্ত তথ্য" data-en="Additional Details">অতিরিক্ত তথ্য</label>
-          <textarea name="details" placeholder="আপনার প্রয়োজন বা বিশেষ নির্দেশনা"></textarea>
-        </div>
-        <button class="btn btn-blue" type="submit"
-          data-bn="আবেদন জমা দিন" data-en="Submit Application">আবেদন জমা দিন</button>
-      </form>
+      </div>
 
-      <form class="form-card" onsubmit="demoSubmit(event)">
-        <h3 data-bn="শিক্ষক নিবন্ধন" data-en="Teacher Registration">শিক্ষক নিবন্ধন</h3>
-        <p data-bn="শিক্ষক ডেটাবেজে অন্তর্ভুক্তির জন্য তথ্য দিন।"
-           data-en="Submit your information for our teacher database.">
-          শিক্ষক ডেটাবেজে অন্তর্ভুক্তির জন্য তথ্য দিন।
-        </p>
-        <div class="form-group">
-          <label data-bn="পূর্ণ নাম *" data-en="Full Name *">পূর্ণ নাম *</label>
-          <input required name="name" placeholder="আপনার পূর্ণ নাম">
+      <div class="highlight-item">
+        <div class="check">✓</div>
+        <div>
+          <h3 data-bn="বাসায় ও অনলাইনে পড়াশোনা"
+              data-en="Home and Online Learning">বাসায় ও অনলাইনে পড়াশোনা</h3>
+          <p data-bn="অভিভাবক ও শিক্ষার্থীর সুবিধা অনুযায়ী শেখার মাধ্যম বেছে নেওয়ার সুযোগ।"
+             data-en="Choose a learning format according to the convenience of students and guardians.">
+            অভিভাবক ও শিক্ষার্থীর সুবিধা অনুযায়ী শেখার মাধ্যম বেছে নেওয়ার সুযোগ।
+          </p>
         </div>
-        <div class="form-group">
-          <label data-bn="মোবাইল নম্বর *" data-en="Phone Number *">মোবাইল নম্বর *</label>
-          <input required name="phone" type="tel" placeholder="01XXXXXXXXX">
+      </div>
+
+      <div class="highlight-item">
+        <div class="check">✓</div>
+        <div>
+          <h3 data-bn="সহজ যোগাযোগ ব্যবস্থা"
+              data-en="Easy Communication">সহজ যোগাযোগ ব্যবস্থা</h3>
+          <p data-bn="প্রয়োজনীয় তথ্য জানাতে এবং সহযোগিতা পেতে আমাদের সঙ্গে যোগাযোগ করুন।"
+             data-en="Contact us to share your requirements and receive assistance.">
+            প্রয়োজনীয় তথ্য জানাতে এবং সহযোগিতা পেতে আমাদের সঙ্গে যোগাযোগ করুন।
+          </p>
         </div>
-        <div class="form-group">
-          <label data-bn="শিক্ষাগত যোগ্যতা *" data-en="Qualification *">শিক্ষাগত যোগ্যতা *</label>
-          <input required name="qualification" placeholder="আপনার শিক্ষাগত যোগ্যতা">
-        </div>
-        <div class="form-group">
-          <label data-bn="কোন শ্রেণি পড়াতে পারবেন? *"
-                 data-en="Which Classes Can You Teach? *">
-            কোন শ্রেণি পড়াতে পারবেন? *
-          </label>
-          <input required name="classes" placeholder="যেমন: Class 1-10, O Level">
-        </div>
-        <div class="form-group">
-          <label data-bn="কোন বিষয় পড়াতে পারবেন? *"
-                 data-en="Which Subjects Can You Teach? *">
-            কোন বিষয় পড়াতে পারবেন? *
-          </label>
-          <textarea required name="subjects" placeholder="আপনার পড়ানোর বিষয়গুলো লিখুন"></textarea>
-        </div>
-        <div class="form-group">
-          <label data-bn="পড়ানোর মাধ্যম *" data-en="Teaching Mode *">পড়ানোর মাধ্যম *</label>
-          <select required name="mode">
-            <option value="">নির্বাচন করুন</option>
-            <option>Home Tuition</option>
-            <option>Online Tuition</option>
-            <option>Both</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label data-bn="আপনার এলাকা *" data-en="Your Area *">আপনার এলাকা *</label>
-          <input required name="area" placeholder="আপনার এলাকা">
-        </div>
-        <div class="form-group">
-          <label data-bn="অভিজ্ঞতা / অতিরিক্ত তথ্য"
-                 data-en="Experience / Additional Details">
-            অভিজ্ঞতা / অতিরিক্ত তথ্য
-          </label>
-          <textarea name="experience" placeholder="আপনার অভিজ্ঞতা লিখুন"></textarea>
-        </div>
-        <button class="btn btn-blue" type="submit"
-          data-bn="নিবন্ধন জমা দিন" data-en="Submit Registration">
-          নিবন্ধন জমা দিন
-        </button>
-      </form>
-    </div>
-    <div class="notice">
-      <strong data-bn="গুরুত্বপূর্ণ:"
-              data-en="Important:">গুরুত্বপূর্ণ:</strong>
-      <span data-bn="এই সংস্করণে ফর্মগুলো ডিজাইন করা হয়েছে। তথ্য সংরক্ষণ, অ্যাকাউন্ট তৈরি ও লগইন চালু করতে পরবর্তী ধাপে Backend এবং Database যুক্ত করতে হবে।"
-            data-en="These forms are currently interface prototypes. Backend and database integration are required to store data and enable accounts and login.">
-        এই সংস্করণে ফর্মগুলো ডিজাইন করা হয়েছে। তথ্য সংরক্ষণ, অ্যাকাউন্ট তৈরি ও লগইন চালু করতে পরবর্তী ধাপে Backend এবং Database যুক্ত করতে হবে।
-      </span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="contact">
+<!-- PROCESS -->
+<section id="process">
   <div class="container">
-    <div class="section-title">
-      <h2 data-bn="যোগাযোগ করুন" data-en="Contact Us">যোগাযোগ করুন</h2>
-      <p data-bn="আপনার প্রয়োজন জানাতে আমাদের সঙ্গে যোগাযোগ করুন।"
-         data-en="Get in touch to share your requirements.">
-        আপনার প্রয়োজন জানাতে আমাদের সঙ্গে যোগাযোগ করুন।
+    <div class="section-heading">
+      <div class="tag" data-bn="কীভাবে কাজ করে" data-en="HOW IT WORKS">কীভাবে কাজ করে</div>
+      <h2 data-bn="সহজ তিনটি ধাপে শিক্ষক খুঁজুন"
+          data-en="Find a Tutor in Three Simple Steps">
+        সহজ তিনটি ধাপে শিক্ষক খুঁজুন
+      </h2>
+      <p data-bn="আপনার প্রয়োজন আমাদের জানান, এরপর আমরা শিক্ষক খোঁজার প্রক্রিয়ায় সহযোগিতা করব।"
+         data-en="Tell us what you need, and we will assist you in the tutor-matching process.">
+        আপনার প্রয়োজন আমাদের জানান, এরপর আমরা শিক্ষক খোঁজার প্রক্রিয়ায় সহযোগিতা করব।
       </p>
     </div>
-    <div class="contact-grid">
-      <div class="contact-box">
-        <h3 data-bn="যোগাযোগের তথ্য" data-en="Contact Information">যোগাযোগের তথ্য</h3>
-        <div class="contact-item">📱 <strong>WhatsApp:</strong>
-          <a href="https://wa.me/8801646601288">01646601288</a>
-        </div>
-        <div class="contact-item">✉️ <strong>Email:</strong>
-          <a href="mailto:nextgenlearninghub807@gmail.com">nextgenlearninghub807@gmail.com</a>
-        </div>
-        <div class="contact-item">📍 <strong>Service Area:</strong> Dhaka, Bangladesh</div>
-      </div>
-      <div class="contact-box">
-        <h3 data-bn="সরাসরি বার্তা পাঠান" data-en="Send Us a Message">সরাসরি বার্তা পাঠান</h3>
-        <p data-bn="WhatsApp-এর মাধ্যমে আমাদের সঙ্গে যোগাযোগ করতে নিচের বাটনে চাপ দিন।"
-           data-en="Tap below to contact us through WhatsApp.">
-          WhatsApp-এর মাধ্যমে আমাদের সঙ্গে যোগাযোগ করতে নিচের বাটনে চাপ দিন।
+
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="step">01</div>
+        <h3 data-bn="প্রয়োজন জানান" data-en="Share Your Needs">প্রয়োজন জানান</h3>
+        <p data-bn="শ্রেণি, বিষয়, এলাকা ও টিউশনের ধরন আমাদের জানান।"
+           data-en="Tell us the grade, subjects, area and tuition type.">
+          শ্রেণি, বিষয়, এলাকা ও টিউশনের ধরন আমাদের জানান।
         </p>
-        <br>
-        <a class="btn btn-blue" href="https://wa.me/8801646601288"
-           target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="process-card">
+        <div class="step">02</div>
+        <h3 data-bn="শিক্ষক খোঁজা" data-en="Tutor Matching">শিক্ষক খোঁজা</h3>
+        <p data-bn="আপনার প্রয়োজন অনুযায়ী উপযুক্ত শিক্ষক খুঁজতে আমরা সহযোগিতা করব।"
+           data-en="We will assist in finding a suitable tutor based on your requirements.">
+          আপনার প্রয়োজন অনুযায়ী উপযুক্ত শিক্ষক খুঁজতে আমরা সহযোগিতা করব।
+        </p>
+      </div>
+      <div class="process-card">
+        <div class="step">03</div>
+        <h3 data-bn="আলোচনা ও নিশ্চিতকরণ" data-en="Discussion & Confirmation">আলোচনা ও নিশ্চিতকরণ</h3>
+        <p data-bn="প্রয়োজনীয় বিষয় আলোচনা করে পরবর্তী ব্যবস্থা গ্রহণ করুন।"
+           data-en="Discuss the necessary details and proceed with the next steps.">
+          প্রয়োজনীয় বিষয় আলোচনা করে পরবর্তী ব্যবস্থা গ্রহণ করুন।
+        </p>
       </div>
     </div>
   </div>
 </section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2 data-bn="আপনার সন্তানের জন্য শিক্ষক খুঁজছেন?"
+            data-en="Looking for a Tutor for Your Child?">
+          আপনার সন্তানের জন্য শিক্ষক খুঁজছেন?
+        </h2>
+        <p data-bn="আপনার প্রয়োজনের কথা আমাদের জানান। আমরা সহযোগিতা করতে প্রস্তুত।"
+           data-en="Tell us what you need. We are ready to assist.">
+          আপনার প্রয়োজনের কথা আমাদের জানান। আমরা সহযোগিতা করতে প্রস্তুত।
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/8801646601288?text=Assalamu%20Alaikum%2C%20I%20need%20a%20tutor."
+           class="btn btn-gold" data-bn="শিক্ষার্থী ভর্তি" data-en="Student Admission">শিক্ষার্থী ভর্তি</a>
+        <a href="https://wa.me/8801646601288?text=আমি%20শিক্ষক%20হিসেবে%20তালিকাভুক্ত%20হতে%20চাই।"
+           class="btn btn-outline" data-bn="শিক্ষক নিবন্ধন" data-en="Teacher Registration">শিক্ষক নিবন্ধন</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <div class="tag" data-bn="যোগাযোগ" data-en="CONTACT US">যোগাযোগ</div>
+      <h2 data-bn="আমাদের সঙ্গে যোগাযোগ করুন"
+          data-en="Get in Touch With Us">আমাদের সঙ্গে যোগাযোগ করুন</h2>
+      <p data-bn="আপনার যেকোনো শিক্ষা-সংক্রান্ত প্রয়োজন বা প্রশ্ন জানাতে আমাদের সঙ্গে যোগাযোগ করুন।"
+         data-en="Contact us for your educational needs or any questions.">
+        আপনার যেকোনো শিক্ষা-সংক্রান্ত প্রয়োজন বা প্রশ্ন জানাতে আমাদের সঙ্গে যোগাযোগ করুন।
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 data-bn="আমরা আপনার পাশে আছি"
+            data-en="We Are Here to Help">আমরা আপনার পাশে আছি</h3>
+        <p data-bn="আমাদের সঙ্গে যোগাযোগের মাধ্যম:"
+           data-en="You can reach us through:">আমাদের সঙ্গে যোগাযোগের মাধ্যম:</p>
+
+        <a class="contact-box" href="https://wa.me/8801646601288">
+          <div class="contact-icon">☏</div>
+          <div><small>WhatsApp</small><strong>01646601288</strong></div>
+        </a>
+
+        <a class="contact-box" href="mailto:nextgenlearninghub807@gmail.com">
+          <div class="contact-icon">✉</div>
+          <div><small>Email</small><strong>nextgenlearninghub807@gmail.com</strong></div>
+        </a>
+
+        <div class="contact-box">
+          <div class="contact-icon">📍</div>
+          <div>
+            <small data-bn="সেবার এলাকা" data-en="Service Area">সেবার এলাকা</small>
+            <strong data-bn="ঢাকা ও অনলাইন সেবা"
+                    data-en="Dhaka & Online Services">ঢাকা ও অনলাইন সেবা</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-cta">
+        <h3 data-bn="আপনার প্রয়োজন আমাদের জানান"
+            data-en="Tell Us What You Need">আপনার প্রয়োজন আমাদের জানান</h3>
+        <p data-bn="শিক্ষার্থী, অভিভাবক অথবা শিক্ষক—যেকোনো প্রয়োজনে WhatsApp-এ আমাদের মেসেজ করুন।"
+           data-en="Students, guardians or teachers—message us on WhatsApp for assistance.">
+          শিক্ষার্থী, অভিভাবক অথবা শিক্ষক—যেকোনো প্রয়োজনে WhatsApp-এ আমাদের মেসেজ করুন।
+        </p>
+        <a class="btn btn-primary" style="width:100%"
+           href="https://wa.me/8801646601288">
+          WhatsApp-এ যোগাযোগ করুন →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h3>NextGen Learning Hub</h3>
-        <p data-bn="শিক্ষার প্রতিটি ধাপে, আপনার পাশে।"
-           data-en="By your side at every step of learning.">
-          শিক্ষার প্রতিটি ধাপে, আপনার পাশে।
-        </p>
-        <p style="margin-top:8px;color:#e6b84b"
-           data-bn="মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ।"
-           data-en="Quality Education, A Brighter Future.">
-          মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ।
+        <div class="footer-brand">NextGen Learning Hub</div>
+        <p data-bn="শিক্ষার প্রতিটি ধাপে, আপনার পাশে। মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ।"
+           data-en="By your side at every step of learning. Quality Education, A Brighter Future.">
+          শিক্ষার প্রতিটি ধাপে, আপনার পাশে। মানসম্মত শিক্ষা, সুন্দর ভবিষ্যৎ।
         </p>
       </div>
       <div>
-        <h4 data-bn="দ্রুত লিংক" data-en="Quick Links">দ্রুত লিংক</h4>
+        <h4 data-bn="গুরুত্বপূর্ণ লিংক" data-en="Quick Links">গুরুত্বপূর্ণ লিংক</h4>
         <a href="#home" data-bn="হোম" data-en="Home">হোম</a>
-        <a href="#about" data-bn="আমাদের সম্পর্কে" data-en="About">আমাদের সম্পর্কে</a>
-        <a href="#services" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</a>
-        <a href="#admission" data-bn="আবেদন" data-en="Apply">আবেদন</a>
+        <a href="#services" data-bn="আমাদের সেবা" data-en="Services">আমাদের সেবা</a>
+        <a href="#about" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a>
+        <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
       </div>
       <div>
         <h4 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h4>
-        <a href="https://wa.me/8801646601288">WhatsApp</a>
-        <a href="mailto:nextgenlearninghub807@gmail.com">Email</a>
+        <a href="https://wa.me/8801646601288">WhatsApp: 01646601288</a>
+        <a href="mailto:nextgenlearninghub807@gmail.com">Email Us</a>
       </div>
     </div>
     <div class="copyright">
@@ -594,46 +755,36 @@ footer a:hover{color:var(--gold)}
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status">
-  ফর্মের ডিজাইন প্রস্তুত। তথ্য সংরক্ষণের ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।
-</div>
+<a class="whatsapp" href="https://wa.me/8801646601288"
+   aria-label="Contact us on WhatsApp">☏</a>
 
 <script>
-let currentLanguage="bn";
+let currentLanguage = "bn";
+
+function toggleLanguage(){
+  currentLanguage = currentLanguage === "bn" ? "en" : "bn";
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-bn][data-en]").forEach(element=>{
+    element.innerHTML = element.getAttribute("data-" + currentLanguage);
+  });
+
+  document.getElementById("languageBtn").textContent =
+    currentLanguage === "bn" ? "English" : "বাংলা";
+}
 
 function toggleMenu(){
   document.getElementById("navLinks").classList.toggle("show");
 }
-
-function toggleLanguage(){
-  currentLanguage=currentLanguage==="bn"?"en":"bn";
-  document.documentElement.lang=currentLanguage;
-
-  document.querySelectorAll("[data-bn]").forEach(element=>{
-    element.innerHTML=element.getAttribute("data-"+currentLanguage);
-  });
-
-  document.getElementById("langBtn").textContent=
-    currentLanguage==="bn"?"English":"বাংলা";
-}
-
-function demoSubmit(event){
-  event.preventDefault();
-  document.getElementById("toast").style.display="block";
-  setTimeout(()=>{
-    document.getElementById("toast").style.display="none";
-  },4500);
-}
-
-document.getElementById("year").textContent=new Date().getFullYear();
 
 document.querySelectorAll(".nav-links a").forEach(link=>{
   link.addEventListener("click",()=>{
     document.getElementById("navLinks").classList.remove("show");
   });
 });
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
 </html>
-
